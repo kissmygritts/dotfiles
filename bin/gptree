@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+DIR="${1:-.}"
+DEPTH="${2:-2}"
+
+{
+    echo "# Directory Structure"
+    echo '```'
+    eza --tree --git-ignore --level="$DEPTH" "$DIR"
+    echo '```'
+    echo ""
+
+    find "$DIR" -maxdepth "$DEPTH" -type f -not -name ".*" | while read -r file; do
+        case "$file" in
+            *.pyc|*.pyo|*.so|*.png|*.jpg|*.jpeg|*.gif|*.pdf|*.zip|*.tar|*.gz) continue ;;
+        esac
+
+        ext="${file##*.}"
+        echo "## $file"
+        echo '```'"$ext"
+        cat "$file"
+        echo '```'
+        echo ""
+    done
+} | pbcopy  # Or remove this to just print
+
+echo "Copied to clipboard!"
