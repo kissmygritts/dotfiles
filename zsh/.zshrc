@@ -4,6 +4,10 @@
 # OpenSSL error with awscli
 export CRYPTOGRAPHY_OPENSSL_NO_LEGACY=1
 
+# System tools
+## Mise (https://mise.jdx.dev/getting-started.html)
+eval "$(~/.local/bin/mise activate zsh)"
+
 # language, tool specific vars
 ## Elixir
 export ELIXIR_ERL_OPTIONS="-kernel shell_history enabled"
