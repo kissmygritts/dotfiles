@@ -25,7 +25,16 @@ Optionally read the progress log at `.docs/plans/progress/{slug}.md` if it exist
 
 ---
 
-## Step 3 — Review via Subagent
+## Step 3 — Detect Project Type
+
+Before spawning subagents, check whether this is an Elixir/Phoenix/LiveView project:
+- Look for `mix.exs`, `.ex`/`.exs` files, or Phoenix/LiveView deps in `mix.exs`
+
+If Elixir/Phoenix/LiveView is detected, you will spawn **two** review subagents (Steps 3a and 3b). Otherwise spawn only the standard reviewer (Step 3a).
+
+---
+
+## Step 3a — Standard Review Subagent
 
 Spawn a `feature-dev:code-reviewer` agent with a self-contained prompt containing:
 
@@ -53,10 +62,15 @@ Flag each gap: MISSING (not addressed) / PARTIAL (incomplete) / DRIFT (not in sp
 ## Convention compliance
 Check the diff against the project conventions listed above.
 
-## Code quality
-Report only HIGH-CONFIDENCE issues: bugs, logic errors, security problems.
-Skip style opinions, naming preferences, and speculative improvements.
-Do not suggest features, abstractions, or error handling beyond what the spec requires.
+## Code quality — be thorough and critical
+Look for and report:
+- Bugs, logic errors, incorrect assumptions
+- Security vulnerabilities
+- DRY violations: duplicated logic, repeated patterns that belong in a shared function or module
+- Overly complex implementations where a simpler approach exists
+- Dead code or unnecessary indirection
+- Missing or incorrect error handling at system boundaries (user input, external APIs)
+Do not filter to "high confidence only" — if something looks off, flag it.
 ```
 
 **4. Required report format**:
@@ -76,6 +90,27 @@ If a section is clean, write `All clear.` — do not omit the section.
 
 ---
 
+## Step 3b — Expert Persona Review (Elixir/Phoenix/LiveView projects only)
+
+Spawn a second `general-purpose` agent in parallel with Step 3a. Prompt it with:
+
+```
+You are reviewing Elixir/Phoenix/LiveView code from two expert perspectives.
+
+Read both persona files in full before reviewing:
+- ~/.claude/skills/jose-valim/SKILL.md
+- ~/.claude/skills/chris-mccord/SKILL.md
+
+Then run and review the diff:
+git diff main...HEAD 2>&1 | head -500
+
+Also read any changed source and test files in full where you need more context beyond the diff.
+
+Apply the "Reviewing code" section from each persona. Report findings using the output format defined in each persona file. Be direct and opinionated — this is a peer review, not a rubber stamp. If a persona has no findings, say so briefly — don't manufacture issues.
+```
+
+---
+
 ## Step 4 — Report to User
 
-Relay the agent's report verbatim. If the verdict is **Needs changes**, list the blocking items explicitly so the user knows what to fix before merging.
+Relay both reports in full. Present the standard review first, then the expert persona review (if it ran). If either verdict is **Needs changes** / **needs work**, list the blocking items explicitly so the user knows what to fix before merging.

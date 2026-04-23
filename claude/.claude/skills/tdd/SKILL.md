@@ -90,6 +90,7 @@ For each behavior (in order):
 After all behaviors pass:
 - Run the full test suite, capturing output with: 2>&1 | head -80
 - Full suite must be clean before this phase is considered complete.
+- Commit all changed files with a concise single-line message describing what this phase implemented. Do not ask for confirmation — just commit.
 
 Never refactor while red. Get to green first.
 ```

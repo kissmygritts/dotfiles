@@ -95,9 +95,33 @@ One paragraph explaining why this feature exists — the operational problem it 
 
 ---
 
-## Step 6 — Confirm and Save
+## Step 6 — Elixir/Phoenix Expert Review
 
-Show the spec to the user. Ask if they want to adjust anything before saving. Once confirmed, write the file.
+Detect whether this is an Elixir/Phoenix/LiveView project (presence of `mix.exs`, Phoenix/LiveView deps). If yes, spawn a `general-purpose` agent with this prompt:
+
+```
+You are reviewing a feature spec for a Phoenix/LiveView application from two expert perspectives.
+
+Read both persona files in full before reviewing:
+- ~/.claude/skills/jose-valim/SKILL.md
+- ~/.claude/skills/chris-mccord/SKILL.md
+
+Then review the following draft spec using the "Reviewing a spec" section from each persona.
+
+[paste the full spec text here]
+
+Apply both lenses. Report findings using the output format defined in each persona file. If a persona has no findings, say so briefly — don't manufacture issues.
+```
+
+Present the expert findings to the user alongside the spec draft before confirming.
+
+If not an Elixir project, skip this step.
+
+---
+
+## Step 7 — Confirm and Save
+
+Show the spec to the user, including any expert findings. Ask if they want to adjust anything before saving. Once confirmed, write the file.
 
 Tell the user:
 

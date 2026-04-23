@@ -67,7 +67,31 @@ Break the spec into **tracer bullet** phases. Each phase is a thin vertical slic
 
 ---
 
-## Step 6 — Quiz the User
+## Step 6 — Elixir/Phoenix Expert Review
+
+Detect whether this is an Elixir/Phoenix/LiveView project (presence of `mix.exs`, Phoenix/LiveView deps). If yes, spawn a `general-purpose` agent with this prompt:
+
+```
+You are reviewing a phased implementation plan for a Phoenix/LiveView application from two expert perspectives.
+
+Read both persona files in full before reviewing:
+- ~/.claude/skills/jose-valim/SKILL.md
+- ~/.claude/skills/chris-mccord/SKILL.md
+
+Then review the following draft plan — the Architectural Decisions section and the phase breakdown — using the "Reviewing a plan" section from each persona.
+
+[paste the full plan text here]
+
+Apply both lenses. Report findings using the output format defined in each persona file. If a persona has no findings, say so briefly — don't manufacture issues.
+```
+
+Present the expert findings to the user before the phase quiz. Incorporate any clear corrections into the draft before asking the user to confirm.
+
+If not an Elixir project, skip this step.
+
+---
+
+## Step 7 — Quiz the User
 
 Present the proposed breakdown as a numbered list. For each phase show:
 
@@ -82,7 +106,7 @@ Iterate until approved.
 
 ---
 
-## Step 7 — Write the Plan File
+## Step 8 — Write the Plan File
 
 Write the plan to `.docs/plans/YYYYMMDD-{slug}.md` where:
 - Date is today's date
@@ -149,7 +173,7 @@ Ordered list of discrete behaviors for the red→green loop. One test per behavi
 
 ---
 
-## Step 8 — Stop
+## Step 9 — Stop
 
 After writing the file, tell the user:
 
