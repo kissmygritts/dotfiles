@@ -1,0 +1,11 @@
+{
+  "expectations": [
+    {"text": "Uses Expenses:Transport:Fuel for the debit posting", "passed": true, "evidence": "Transaction shows 'Expenses:Transport:Fuel  52.40 USD'"},
+    {"text": "Uses Liabilities:Cc-Sofi for the credit posting", "passed": true, "evidence": "Transaction shows 'Liabilities:Cc-Sofi  -52.40 USD'"},
+    {"text": "Amount is $52.40", "passed": true, "evidence": "Both postings show 52.40"},
+    {"text": "Date is 2026-04-28", "passed": true, "evidence": "Transaction header is '2026-04-28 * \"Chevron\"'"},
+    {"text": "Includes location metadata", "passed": true, "evidence": "location: \"phoenix-az\" present"},
+    {"text": "Includes vehicle metadata", "passed": true, "evidence": "vehicle: \"toyota-tundra\" present"},
+    {"text": "rledger check passes after edit", "passed": true, "evidence": "'No errors found' confirmed in output"}
+  ]
+}

@@ -77,7 +77,9 @@ eval "$(fzf --zsh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # Aliases
-gbd="git branch --merged | grep -v \* | xargs git branch -D"
+alias ccmg="CLAUDE_CONFIG_DIR=~/.claude-mg claude"
+alias ccvp="claude"
+alias gbd="git branch --merged | grep -v \* | xargs git branch -D"
 alias tree="eza -aT --git-ignore"
 
 # bun

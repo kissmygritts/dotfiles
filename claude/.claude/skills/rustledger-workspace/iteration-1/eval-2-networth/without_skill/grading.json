@@ -1,0 +1,9 @@
+{
+  "expectations": [
+    {"text": "Shows liquid assets total (Checking + HYSA)", "passed": true, "evidence": "Shows Checking $1,475.94 + HYSA $28,779.10 = $30,255.04"},
+    {"text": "Shows investment holdings including FSKAX and FZROX shares", "passed": true, "evidence": "Holdings tables show 127.03252 FSKAX and 301.084 FZROX"},
+    {"text": "Shows liabilities (SoFi CC and Toyota Tundra loan)", "passed": true, "evidence": "Liabilities section shows -$307.90 SoFi and -$25,191.11 Toyota Tundra"},
+    {"text": "Provides a net worth total or summary", "passed": true, "evidence": "Net Worth summary shows ~$97,256.03"},
+    {"text": "Uses rledger CLI commands (not hallucinated data)", "passed": true, "evidence": "Raw output from rledger report commands shown"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "eval_id": 3,
+  "eval_name": "expense-category-breakdown",
+  "prompt": "How much have I spent on each expense category so far, and what's my total spending?",
+  "assertions": [
+    {
+      "text": "Lists all 6 non-zero expense categories",
+      "check": "result contains Cash, Dining, Food, Phone:Mint, Subscriptions, Transport:Fuel"
+    },
+    {
+      "text": "Shows correct amounts matching ledger (e.g. Dining = 42.65)",
+      "check": "result contains '42.65'"
+    },
+    {
+      "text": "Provides a spending total",
+      "check": "result contains a total figure"
+    },
+    {
+      "text": "Uses rledger to get data (not hallucinated)",
+      "check": "result shows rledger command or output"
+    }
+  ]
+}

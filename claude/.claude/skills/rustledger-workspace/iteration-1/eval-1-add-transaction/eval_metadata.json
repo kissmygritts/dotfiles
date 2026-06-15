@@ -1,0 +1,35 @@
+{
+  "eval_id": 1,
+  "eval_name": "add-gas-transaction",
+  "prompt": "Add a transaction: gas fill-up at Chevron in Phoenix, AZ on 2026-04-28 for $52.40, paid on the SoFi card. Add location and vehicle metadata.",
+  "assertions": [
+    {
+      "text": "Uses Expenses:Transport:Fuel for the debit posting",
+      "check": "result contains 'Expenses:Transport:Fuel'"
+    },
+    {
+      "text": "Uses Liabilities:Cc-Sofi for the credit posting",
+      "check": "result contains 'Liabilities:Cc-Sofi'"
+    },
+    {
+      "text": "Amount is $52.40",
+      "check": "result contains '52.40'"
+    },
+    {
+      "text": "Date is 2026-04-28",
+      "check": "result contains '2026-04-28'"
+    },
+    {
+      "text": "Includes location metadata",
+      "check": "result contains 'location:'"
+    },
+    {
+      "text": "Includes vehicle metadata",
+      "check": "result contains 'vehicle:'"
+    },
+    {
+      "text": "rledger check passes after edit",
+      "check": "result contains 'No errors' or 'check passed' or 'valid'"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "rustledger",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a transaction: gas fill-up at Chevron in Phoenix, AZ on 2026-04-28 for $52.40, paid on the SoFi card. Add location and vehicle metadata.",
+      "expected_output": "A correctly formatted beancount transaction appended to 2026.beancount, with location and vehicle metadata, that passes rledger check.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "What's my current net worth? Show a breakdown of liquid assets, investments (with holdings), and liabilities.",
+      "expected_output": "Net worth summary using rledger CLI commands, covering liquid assets, investment holdings with cost basis, liabilities, and a net total.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "How much have I spent on each expense category so far, and what's my total spending?",
+      "expected_output": "A breakdown of spending by Expenses account using rledger, with a total.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "expectations": [
+    {"text": "Lists all 6 non-zero expense categories", "passed": true, "evidence": "Shows Cash, Dining, Food, Phone:Mint, Subscriptions, Transport:Fuel"},
+    {"text": "Shows correct amounts matching ledger (e.g. Dining = 42.65)", "passed": true, "evidence": "Dining = $42.65 confirmed"},
+    {"text": "Provides a spending total", "passed": true, "evidence": "Total $640.00 USD (pre-Chevron state of ledger)"},
+    {"text": "Uses rledger to get data (not hallucinated)", "passed": true, "evidence": "Raw CLI output from both rledger report and rledger query shown"}
+  ]
+}

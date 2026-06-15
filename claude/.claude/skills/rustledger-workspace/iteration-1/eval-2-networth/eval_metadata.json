@@ -1,0 +1,27 @@
+{
+  "eval_id": 2,
+  "eval_name": "networth-and-holdings",
+  "prompt": "What's my current net worth? Show a breakdown of liquid assets, investments (with holdings), and liabilities.",
+  "assertions": [
+    {
+      "text": "Shows liquid assets total (Checking + HYSA)",
+      "check": "result contains liquid or checking or hysa balances"
+    },
+    {
+      "text": "Shows investment holdings including FSKAX and FZROX shares",
+      "check": "result contains 'FSKAX' and 'FZROX'"
+    },
+    {
+      "text": "Shows liabilities (SoFi CC and Toyota Tundra loan)",
+      "check": "result contains liability amounts"
+    },
+    {
+      "text": "Provides a net worth total or summary",
+      "check": "result contains a total/net worth figure"
+    },
+    {
+      "text": "Uses rledger CLI commands (not hallucinated data)",
+      "check": "result shows actual CLI output or commands run"
+    }
+  ]
+}
