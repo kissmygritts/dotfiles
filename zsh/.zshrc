@@ -77,8 +77,11 @@ eval "$(fzf --zsh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # Aliases
-alias ccmg="CLAUDE_CONFIG_DIR=~/.claude-mg claude"
-alias ccvp="claude"
+# ccmg = personal account (token overrides the shared keychain, so it can run
+# alongside ccvp). Generate once with `claude setup-token` (log in as personal)
+# and save the printed token to ~/.claude-mg/.token (kept out of git).
+alias ccmg='CLAUDE_CONFIG_DIR=~/.claude-mg CLAUDE_CODE_OAUTH_TOKEN="$(cat ~/.claude-mg/.token 2>/dev/null)" claude'
+alias ccvp="claude"  # VibrantPlanet team account (uses login keychain)
 alias gbd="git branch --merged | grep -v \* | xargs git branch -D"
 alias tree="eza -aT --git-ignore"
 

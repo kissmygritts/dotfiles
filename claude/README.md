@@ -1,3 +1,15 @@
+## Shared Skills
+
+Skills in `.claude-shared/skills/` are shared across both accounts via per-skill
+symlinks in `.claude/skills/` and `.claude-mg/skills/`. Account-specific skills
+live as real directories in those same dirs.
+
+After adding or removing a shared skill, run:
+
+```shell
+./link-shared-skills.sh
+```
+
 ## Helpful Commands
 
 ```shell
