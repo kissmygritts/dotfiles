@@ -74,6 +74,8 @@ setopt hist_find_no_dups
 
 # Shell integrations
 eval "$(fzf --zsh)"
+## zoxide (https://github.com/ajeetdsouza/zoxide#configuration)
+eval "$(zoxide init zsh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # Aliases
