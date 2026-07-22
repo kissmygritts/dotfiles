@@ -3,7 +3,7 @@
     "commit": "",
     "pr": ""
   },
-  "model": "sonnet",
+  "model": "opus[1m]",
   "statusLine": {
     "type": "command",
     "command": "bash /Users/mitchellgritts/.dotfiles/claude/.claude-shared/statusline-command.sh"
