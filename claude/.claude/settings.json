@@ -13,5 +13,6 @@
     "claude-md-management@claude-plugins-official": true
   },
   "effortLevel": "medium",
+  "autoMemoryEnabled": false,
   "theme": "dark"
 }
